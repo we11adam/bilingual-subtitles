@@ -1,0 +1,4 @@
+interface:
+  display_name: "双语字幕精修"
+  short_description: "提取内嵌字幕、繁简转换与口语润色，按语义对齐中英并生成可验证的双语 ASS"
+  default_prompt: "使用 $bilingual-subtitles 为这部影片制作自然流畅、语义同步的简英双语字幕，使用指定的字幕样式并检查完整性。"
