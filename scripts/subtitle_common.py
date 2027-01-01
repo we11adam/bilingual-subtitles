@@ -8,6 +8,17 @@ from pathlib import Path
 EN_MARKER = r'{\rEN\q2}'
 
 
+def rgb(value):
+    if not re.fullmatch(r'#?[0-9A-Fa-f]{6}', value):
+        raise ValueError('expected #RRGGBB')
+    return tuple(bytes.fromhex(value.lstrip('#')))
+
+
+def add_color_option(parser):
+    parser.add_argument('--en-color', type=rgb, default='#FFE6B6', metavar='RRGGBB',
+                        help='English line RGB color (default: FFE6B6)')
+
+
 def flat(text):
     return re.sub(r'\s+', ' ', text).strip()
 

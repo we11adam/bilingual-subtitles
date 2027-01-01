@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 import pysubs2
-from subtitle_common import (EN_MARKER, ass_plain, atomic_text, chinese_periods, flat,
+from subtitle_common import (EN_MARKER, add_color_option, ass_plain, atomic_text, chinese_periods, flat,
                              read_units, safe_plain, speaker_lines, validate_units)
 
 
@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--max-speaker-lines', type=int, default=2)
     parser.add_argument('--keep-terminal-periods', action='store_true')
     parser.add_argument('--overwrite', action='store_true', help='Allow replacing the JSON report')
+    add_color_option(parser)
     args = parser.parse_args()
     try:
         units = read_units(args.units)
@@ -73,6 +74,9 @@ def main():
         data = Path(args.ass).read_bytes()
         ass = pysubs2.load(args.ass)
         stats['ass_events'] = len(ass)
+        for name, color in [('ZH', (255, 255, 255)), ('EN', args.en_color)]:
+            if name not in ass.styles or ass.styles[name].primarycolor != pysubs2.Color(*color):
+                errors.append(f'{name}: missing style or unexpected primary color')
         stats['sha256'] = hashlib.sha256(data).hexdigest()
         if len(ass) != len(units):
             errors.append('ASS event count differs from reviewed units')
